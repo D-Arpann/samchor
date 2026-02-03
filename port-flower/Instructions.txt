@@ -1,0 +1,201 @@
+FLOWER SHOP ECOMMERCE SYSTEM
+==================================================
+
+SYSTEM PURPOSE
+==================================================
+Build a fully functional, production-style Flower Shop eCommerce web application using PHP and MySQL.
+The system must satisfy academic requirements for CRUD operations, security, AJAX usage, and session-based authentication,
+and be suitable for deployment on the university student server.
+
+The application must follow a "Browse-First" architecture:
+- Guests can browse products freely
+- Authentication is required only for transactional actions (cart, checkout, orders)
+
+--------------------------------------------------
+
+CORE TECHNOLOGY STACK
+==================================================
+Backend:
+- PHP (Object-oriented where reasonable)
+- PDO with prepared statements for ALL database queries
+
+Database:
+- MySQL
+
+Frontend:
+- HTML5
+- CSS3
+- Vanilla JavaScript (no frameworks)
+
+Architecture:
+- MVC-like separation
+- Public files, configuration, reusable includes
+
+Security (MANDATORY):
+- SQL Injection prevention (PDO prepared statements)
+- XSS prevention (htmlspecialchars on output)
+- CSRF token protection for at least one POST request
+- Password hashing using password_hash()
+- Session-based authentication (PHP sessions)
+
+--------------------------------------------------
+
+USER INTERFACE & NAVIGATION
+==================================================
+Navigation Bar:
+- Home
+- Products
+- Contact Us
+- My Orders (visible only when logged in)
+- Profile dropdown with Logout (logged-in users only)
+
+Cart:
+- Cart icon visible only to authenticated users
+- Cart updates must use AJAX (no page reload)
+
+Search & Filtering:
+- Keyword-based product search
+- Category-based product filtering
+- Search must query the database dynamically
+
+--------------------------------------------------
+
+USER FLOW & AUTHENTICATION
+==================================================
+Browse-First Model:
+Guests may:
+- View homepage and featured products
+- Browse all products
+- View product details
+- Use search and filters
+
+Add to Cart Behavior:
+- Guest user → show login/register modal (no redirect)
+- Logged-in user → add to cart using AJAX
+
+Authentication:
+- Modal-based login and registration
+- Login fields: Email, Password
+- Register fields:
+  - Full Name
+  - Email
+  - Phone (exactly 10 digits, server + client validation)
+  - Password
+- All authentication requests handled via AJAX
+- Error/success messages displayed inside modal
+
+--------------------------------------------------
+
+FUNCTIONAL FEATURES (CRUD REQUIRED)
+==================================================
+Products:
+- Create products (Admin)
+- Read/view products (Public)
+- Update products (Admin)
+- Delete products (Admin)
+
+Categories:
+- Full CRUD operations (Admin)
+
+Orders:
+- Create orders (Checkout)
+- Read order history (User & Admin)   
+- Update order status (Admin)
+- Delete/cancel where applicable (Admin logic)
+
+--------------------------------------------------
+
+SHOPPING CART & CHECKOUT
+==================================================
+Cart:
+- Add, update quantity, remove items
+- Cart stored using session-based storage
+
+Checkout:
+- Order summary review
+- Delivery information form
+- Total price must update dynamically using AJAX
+- Order stored in database
+- Cart cleared after successful checkout
+
+--------------------------------------------------
+
+USER ACCOUNT
+==================================================
+User Features:
+- View past orders
+- View order status
+- Logout functionality
+
+--------------------------------------------------
+
+ADMIN PANEL (ROLE-BASED ACCESS)
+==================================================
+Admin Authentication:
+- Separate admin login page
+- Admin-only session protection
+
+Admin Dashboard:
+- Overview statistics (orders, products)
+
+Admin Management:
+- Categories: Add / Edit / Delete
+- Products: Add / Edit / Delete (image via link, no uploads)
+- Orders: View and update status
+  - Pending
+  - Processing
+  - Completed
+  - Cancelled
+
+--------------------------------------------------
+
+DATABASE SCHEMA (MINIMUM)
+==================================================
+Users:
+- id, name, email, phone, password, role
+
+Categories:
+- id, name, description, image_url
+
+Products:
+- id, category_id, name, description, price, image_url, featured
+
+Orders:
+- id, user_id, total_amount, status, delivery_info, created_at
+
+Order_Items:
+- id, order_id, product_id, quantity, price_snapshot
+
+--------------------------------------------------
+
+FILE STRUCTURE
+==================================================
+/config        → database configuration
+/public        → publicly accessible pages
+/includes      → reusable PHP components
+/assets        → CSS, JavaScript, images
+/admin         → admin-only pages
+
+--------------------------------------------------
+
+UI & DESIGN CONSTRAINTS
+==================================================
+- Remove map section from Contact page
+- Product images must use image links (no uploads)
+- Public site and admin panel must share visual consistency
+- CSS must mimic provided reference designs
+- Code must remain minimal, readable, and well-commented
+
+--------------------------------------------------
+
+DELIVERABLES & CLEANUP
+==================================================
+- Remove unused files
+- Provide SQL schema + sample data
+- README must include:
+  - Setup instructions
+  - User and admin credentials
+  - Feature list
+  - Known issues (if any)
+
+The final system must be deployable on the student server and demonstrate real-world application quality.
